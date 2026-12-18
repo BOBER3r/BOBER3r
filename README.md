@@ -11,31 +11,9 @@
 
 Founding engineer at [Solex Markets](https://solexmarkets.com): white-label prediction-market software for brokers, exchanges and wallets.
 
-<img src="assets/stack.svg" width="100%" alt="Stack. Systems: Rust, Solana, Anchor, Solidity, Go. Product: TypeScript, React, Next.js, Tailwind, Node.js, Astro. Agents: Claude Code, MCP, Anthropic, Gemini, Python. Infra: AWS, Cloudflare, Vercel, Redis.">
+<img src="assets/stack.svg" width="100%" alt="Stack. Systems: Rust, Solana, Anchor, Solidity, Go. Product: TypeScript, Effect, React, Next.js, Tailwind, Node.js, Astro. Agents: Claude Code, MCP, Anthropic, Gemini, Python. Infra: AWS, Cloudflare, Vercel, Redis.">
 
-## How the pieces fit
-
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'background':'#15110E','primaryColor':'#1E1814','primaryTextColor':'#EFE6D8','primaryBorderColor':'#3A2E26','lineColor':'#9A8B7E','clusterBkg':'#15110E','clusterBorder':'#3A2E26','titleColor':'#E0622C','edgeLabelBackground':'#15110E'}}}%%
-flowchart TB
-  subgraph build["agent-bober: how I build"]
-    direction LR
-    R[Researcher] --> P[Planner] --> C[Curator] --> G[Generator] --> E{Evaluator}
-    E -- "fails contract" --> G
-  end
-
-  subgraph run["What ships: MCP servers an agent calls"]
-    direction LR
-    H["Claude / Cursor / VS Code"] -- MCP --> F["flo-export-mcp<br/>local files only"]
-    H -- MCP --> S["solex-betting-mcp<br/>11 tools"]
-    S -- "HTTP 402, pays in USDC" --> API["Paid API"]
-    S -- "places bets" --> SOL[("Solana")]
-    S -. "high frequency: signed vouchers" .-> PC["payment_channel<br/>Anchor program"]
-    PC --> SOL
-  end
-
-  build -- "every sprint passes the evaluator" --> run
-```
+<img src="assets/flow.svg" width="100%" alt="Flow. An agent in Claude, Cursor or VS Code calls two MCP servers. flo-export-mcp reads an export file on your disk with no network. solex-betting-mcp calls a paid API: it gets HTTP 402, pays in USDC, gets 200, then signs bets on Solana. The API claims payment-channel vouchers on Solana.">
 
 ## Hire me for 5-day fixed-scope builds (USDC / Wise)
 
